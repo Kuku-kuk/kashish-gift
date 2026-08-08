@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kashish 🧸💗</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#ffe4ef,#f4e5ff,#fff5f8);
+color:#70445a;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:430px;
+padding:35px 25px;
+border-radius:30px;
+background:rgba(255,255,255,.75);
+box-shadow:0 15px 40px rgba(160,80,120,.2);
+backdrop-filter:blur(12px);
+}
+
+.teddy{
+font-size:85px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-12px)}
+}
+
+h1{
+font-size:30px;
+margin:12px 0;
+}
+
+p{
+line-height:1.8;
+font-size:15px;
+}
+
+.subtitle{
+opacity:.75;
+margin-bottom:25px;
+}
+
+button{
+border:0;
+background:#e6a1bd;
+color:white;
+padding:14px 25px;
+border-radius:30px;
+font-size:16px;
+box-shadow:0 8px 20px rgba(180,80,120,.25);
+}
+
+.hidden{
+display:none;
+}
+
+.message{
+margin-top:25px;
+padding:22px;
+border-radius:22px;
+background:rgba(255,245,249,.9);
+text-align:left;
+animation:appear 1s ease;
+}
+
+.message h2{
+text-align:center;
+color:#b85f82;
+}
+
+.signature{
+text-align:right;
+font-style:italic;
+margin-top:20px;
+}
+
+.bears{
+font-size:25px;
+margin:20px 0;
+}
+
+.footer{
+margin-top:25px;
+font-size:12px;
+opacity:.6;
+}
+
+.floating{
+position:fixed;
+bottom:-30px;
+pointer-events:none;
+animation:rise 6s linear forwards;
+}
+
+@keyframes rise{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<div id="start">
+
+<div class="teddy">🧸</div>
+
+<h1>Dear Kashish 💗</h1>
+
+<p class="subtitle">
+I made a tiny little corner of the internet
+just for you... 🌷✨
+<br><br>
+Because some people deserve
+their own little surprise. 🥹
+</p>
+
+<button onclick="openGift()">
+🎁 Open Your Gift
+</button>
+
+</div>
+
+
+<div id="gift" class="hidden">
+
+<div class="teddy">🧸💗🧸</div>
+
+<h1>You opened it! 🥹💕</h1>
+
+<p class="subtitle">
+Okay... now you have to stay for the whole thing. 😭🌷
+</p>
+
+<div class="bears">
+🧸 ✨ 🧸 ✨ 🧸
+</div>
+
+<button onclick="showMessage()">
+💌 There's Something For You
+</button>
+
+
+<div id="message" class="message hidden">
+
+<h2>💌 Dear Kashish 🧸</h2>
+
+<p>
+Maybe we're miles apart, and maybe I can't
+just show up at your door whenever I miss you...
+but somehow, you still became one of those
+people who feels close, even from far away. 🌷
+</p>
+
+<p>
+There are so many little moments I wish we
+could share in the same place — random talks,
+stupid jokes, laughing over absolutely nothing,
+and those quiet moments where we don't even
+need to say much. 🥹💗
+</p>
+
+<p>
+Distance can keep us in different places,
+but it can't erase the memories we've made
+or the place you have in my heart. ✨
+</p>
+
+<p>
+So whenever you miss me, come back to this
+little corner of the internet.
+
+Consider it a tiny piece of Hamna
+that you can keep with you. 🧸💌
+</p>
+
+<p>
+And if someday we finally get to meet,
+I hope we look back at all these messages
+and laugh about how far away we used to be. 🌙
+</p>
+
+<p>
+Until then...
+</p>
+
+<p style="text-align:center;font-size:18px">
+<b>
+different places, same friendship. 💗✨
+</b>
+</p>
+
+<div class="signature">
+— Hamna 🌷🧸
+</div>
+
+</div>
+
+<div class="footer">
+made with memories, sparkles & one very cute teddy 🧸💗
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+function openGift(){
+
+document.getElementById("start").classList.add("hidden");
+
+document.getElementById("gift").classList.remove("hidden");
+
+hearts();
+
+}
+
+
+function showMessage(){
+
+document.getElementById("message").classList.remove("hidden");
+
+hearts();
+
+setTimeout(function(){
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+},200);
+
+}
+
+
+function hearts(){
+
+let symbols=[
+"💗","💕","💖","🌷",
+"✨","🧸","💌","♡"
+];
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.className="floating";
+
+heart.innerText=
+symbols[Math.floor(Math.random()*symbols.length)];
+
+heart.style.left=
+Math.random()*100+"vw";
+
+heart.style.fontSize=
+(15+Math.random()*20)+"px";
+
+heart.style.animationDuration=
+(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},8000);
+
+}
+
+}
+
+</script>
+
+</body>
+  </html>
